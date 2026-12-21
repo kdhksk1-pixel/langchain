@@ -1,0 +1,4 @@
+# 블록 설명 주석
+.env
+.venv/
+__pycache__/
