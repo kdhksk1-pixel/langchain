@@ -1,0 +1,31 @@
+# 이 장의 서비스 두 개: 로컬 모델 서버(ollama)와 우리 앱(app)
+services:
+  ollama:
+    # Docker Hub의 공식 Ollama 이미지(버전 고정)
+    image: ollama/ollama:0.40.24
+    # 내 PC의 11434 포트 → 컨테이너의 11434 포트
+    ports:
+      - "11434:11434"
+    # 내려받은 모델을 이름 있는 볼륨에 저장(컨테이너를 지워도 남는다)
+    volumes:
+      - ollama_data:/root/.ollama
+    # 컨테이너가 멈추면 Docker가 다시 켠다(직접 멈춘 경우는 제외)
+    restart: unless-stopped
+    # NVIDIA GPU가 있는 PC에서만 아래 한 줄의 주석을 푼다
+    # gpus: all
+
+  app:
+    # 같은 폴더의 Dockerfile로 이미지를 만든다
+    build: .
+    # 과정 맨 위 폴더의 .env를 환경 변수로 넣는다(이미지에는 들어가지 않는다)
+    env_file:
+      - ../.env
+    environment:
+      # 같은 Compose 안에서는 서비스 이름(ollama)이 곧 주소
+      OLLAMA_HOST: http://ollama:11434
+    # ollama가 먼저 시작되게 한다
+    depends_on:
+      - ollama
+
+volumes:
+  ollama_data:
