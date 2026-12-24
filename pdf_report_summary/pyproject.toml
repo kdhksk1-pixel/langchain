@@ -1,0 +1,25 @@
+[project]
+name = "pdf-report-summary"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "dh.k", email = "kdhksk1@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic==2.23.0",
+    "beautifulsoup4==4.15.0",
+    "dart-fss==0.5.0",
+    "pandas==2.3.3",
+    "pymupdf==2.3",
+    "pymupdf4llm==2.3",
+    "python-dotenv==1.2.4",
+]
+
+[project.scripts]
+pdf-report-summary = "pdf_report_summary:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
